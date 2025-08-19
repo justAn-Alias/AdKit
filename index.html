@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AdKit — Login</title>
+		<link rel="stylesheet" href="./styles/base.css" />
+		<link rel="stylesheet" href="./styles/editor.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="container nav" aria-label="Primary">
+						<a class="brand" href="./index.html">AdKit</a>
+				<ul class="nav-links">
+							<li><a href="./index.html">Login</a></li>
+							<li><a href="./pages/editor.html">Editor</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="section">
+			<div class="container auth-grid">
+				<section class="auth-card">
+					<h2>Login</h2>
+					<form id="login-form" class="contact-form" novalidate>
+						<label>
+							Username
+							<input type="text" name="username" required placeholder="username" />
+						</label>
+						<label>
+							Password
+							<input type="password" name="password" required placeholder="••••••" />
+						</label>
+						<button class="btn" type="submit">Log in</button>
+						<p id="login-feedback" class="status" aria-live="polite"></p>
+					</form>
+				</section>
+
+				<section class="auth-card">
+					<h2>Register</h2>
+					<form id="register-form" class="contact-form" novalidate>
+						<label>
+							Full name
+							<input type="text" name="fullName" required placeholder="Your name" />
+						</label>
+						<label>
+							Username
+							<input type="text" name="username" required placeholder="Pick a username" />
+						</label>
+						<label>
+							Password
+							<input type="password" name="password" required placeholder="Create a password" />
+						</label>
+						<button class="btn" type="submit">Create account</button>
+						<p id="register-feedback" class="status" aria-live="polite"></p>
+					</form>
+				</section>
+			</div>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<small>AdKit</small>
+			</div>
+		</footer>
+
+		<script src="./scripts/auth.js" defer></script>
+	</body>
+	</html>

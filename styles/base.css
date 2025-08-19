@@ -1,0 +1,145 @@
+*{ box-sizing:border-box }
+html,body{ height:100% }
+
+body{
+  margin:0;
+  font-family: Inter, system-ui, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+  font-size:14px;
+  line-height:1.55;
+  color:#e9edf7;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, #151b28 0%, transparent 60%),
+    radial-gradient(900px 700px at 110% 10%, #172034 0%, transparent 60%),
+    #0b0e14;
+}
+
+img{ max-width:100%; display:block }
+
+.container{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* --- header --- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:linear-gradient(180deg, rgba(15,18,32,.85), rgba(15,18,32,.55));
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid #232b39;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:58px;
+}
+.brand{
+  color:#e9edf7;
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+.nav-links{ list-style:none; padding:0; margin:0; display:flex; gap:16px }
+.nav-links a{ color:#a3aabf; text-decoration:none }
+.nav-links a:hover{ color:#e9edf7 }
+
+.section{ padding:32px 0 }
+
+/* buttons */
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:10px;
+  color:#0a0e1a;
+  background:linear-gradient(135deg,#2e85ff,#77a6ff);
+  text-decoration:none;
+  font-weight:600;
+  border:none;
+}
+.btn:hover{ filter:brightness(1.05) }
+.btn.btn-secondary{
+  background:transparent;
+  color:#e9edf7;
+  border:1px solid #2f384a;
+}
+
+.contact-form{ display:grid; gap:12px }
+.contact-form label{ display:grid; gap:6px }
+.contact-form input,
+.contact-form textarea,
+select{
+  padding:11px 12px;
+  border-radius:10px;
+  border:1px solid #232b39;
+  background:#0a0f16;
+  color:#e9edf7;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+  outline:0;
+  font:inherit;
+}
+.contact-form textarea{ min-height:96px; resize:vertical }
+.contact-form input:focus,
+.contact-form textarea:focus,
+select:focus{
+  border-color:#2e85ff;
+  box-shadow:0 0 0 3px rgba(46,133,255,.18), inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+::placeholder{ color:#7f8aa3 }
+
+input[type="checkbox"],
+input[type="radio"]{
+  -webkit-appearance:none; -moz-appearance:none; appearance:none;
+  width:18px; height:18px; margin:0; cursor:pointer;
+  border:1px solid #2f384a;
+  border-radius:4px;
+  background:#0a0f16;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+  vertical-align:middle;
+}
+input[type="radio"]{ border-radius:50% }
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover{ border-color:#3a4660 }
+
+input[type="checkbox"]:checked{
+  background:#2e85ff;
+  border-color:#2e85ff;
+  box-shadow:0 0 0 2px rgba(46,133,255,.25);
+  /* SVGs are basically math things and take experimentation - i didnt bother and straight up copied from another site */
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M12.97 4.97a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 0 1-1.06 0l-2-2a.75.75 0 0 1 1.06-1.06L6.94 10l4.97-4.97a.75.75 0 0 1 1.06 0z"/></svg>');
+  background-repeat:no-repeat;
+  background-position:center;
+}
+input[type="radio"]:checked{
+  box-shadow:0 0 0 2px rgba(46,133,255,.25);
+  background:radial-gradient(circle at 50% 50%, #2e85ff 0 5px, transparent 6px);
+  border-color:#2e85ff;
+}
+
+.status{ color:#a3aabf; margin-top:10px }
+
+.site-footer{
+  border-top:1px solid #232b39;
+  padding:18px 0;
+  color:#a3aabf;
+}
+
+.card{
+  background:linear-gradient(180deg,#121720,#0e131b);
+  border:1px solid #232b39;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+}
+
+.card{ transition: all .15s ease }
+.card:hover{ transform: translateY(-4px); border-color:#2e85ff; box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 3px rgba(46,133,255,.18) }
+.card:active{ transform: translateY(-2px) }
+.card:focus-within{ outline:2px solid #2e85ff; outline-offset:2px }
+
+@media (max-width:900px){ .container{ padding:0 12px } }

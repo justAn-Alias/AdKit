@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AdKit — Editor</title>
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/editor.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container nav" aria-label="Primary">
+        <a class="brand" href="../index.html">AdKit</a>
+        <ul class="nav-links">
+          <li><a href="../index.html" id="nav-user"></a></li>
+          <li><a href="#" id="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="section">
+      <div class="container editor-layout">
+        <!-- Sidebar controls -->
+        <aside class="sidebar">
+          <h2>Options</h2>
+
+          <fieldset class="field">
+            <legend>Banner type</legend>
+            <label class="row"><input type="radio" name="size" value="250x250" checked /> 250×250 (square)</label>
+            <label class="row"><input type="radio" name="size" value="300x600" /> 300×600 (tall)</label>
+            <label class="row"><input type="radio" name="size" value="650xN" /> 650×N (email, dynamic height)</label>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Design preset</legend>
+            <select id="preset">
+              <option value="classic">Classic</option>
+              <option value="modern">Modern</option>
+              <option value="contrast">High Contrast</option>
+            </select>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Text</legend>
+            <label>Headline <input id="headline" type="text" placeholder="Write a headline" /></label>
+            <label>Subline <input id="subline" type="text" placeholder="Add a subline" /></label>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Typography</legend>
+            <label class="row">Headline size
+              <input id="hSize" type="range" min="14" max="48" step="1" value="26" />
+              <span id="hSizeOut" style="min-width:38px;text-align:right">26px</span>
+            </label>
+            <label class="row">Subline size
+              <input id="sSize" type="range" min="12" max="32" step="1" value="16" />
+              <span id="sSizeOut" style="min-width:38px;text-align:right">16px</span>
+            </label>
+            <label class="row"><input id="hBold" type="checkbox" checked /> Bold headline</label>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Layout</legend>
+            <label class="row"><input type="radio" name="align" value="left" /> Left</label>
+            <label class="row"><input type="radio" name="align" value="center" checked /> Center</label>
+            <label class="row"><input type="radio" name="align" value="right" /> Right</label>
+            <label class="row">Corner radius
+              <input id="radius" type="range" min="0" max="24" step="1" value="10" />
+              <span id="radiusOut" style="min-width:38px;text-align:right">10px</span>
+            </label>
+            <label class="row">Gap
+              <input id="gap" type="range" min="4" max="28" step="1" value="10" />
+              <span id="gapOut" style="min-width:38px;text-align:right">10px</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Colors</legend>
+            <label class="row">Text <input id="colorText" type="color" value="#ffffff" /></label>
+            <label class="row">Background <input id="colorBg" type="color" value="#1b2a4a" /></label>
+            <label class="row">Accent <input id="colorAccent" type="color" value="#2e85ff" /></label>
+          </fieldset>
+
+          <div class="field row" style="justify-content:space-between">
+            <button id="save-design" class="btn" type="button">Save</button>
+            <button id="clear-design" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+
+          <p class="status" id="save-status" aria-live="polite"></p>
+        </aside>
+
+        <!-- Preview area -->
+        <section class="preview-wrap">
+          <div id="preview" class="preview  size-250x250  preset-classic">
+      <div class="banner">
+              <div class="content">
+                <h3 class="t-headline">Your Headline</h3>
+        <p class="t-subline">Subline goes here</p>
+              </div>
+            </div>
+          </div>
+          <p class="status" id="preview-size"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Editor state auto-saves to LocalStorage</small>
+      </div>
+    </footer>
+
+    <script src="../scripts/auth.js" defer></script>
+    <script src="../scripts/editor.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+.auth-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.auth-card{ padding:16px; border-radius:12px; background:linear-gradient(180deg,#121720,#0e131b); border:1px solid #232b39; box-shadow:0 8px 28px rgba(0,0,0,.45) }
+
+/* Editor layout */
+.editor-layout{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:20px;
+}
+.sidebar{ background:linear-gradient(180deg,#121720,#0e131b); border:1px solid #232b39; border-radius:12px; padding:16px; box-shadow:0 8px 28px rgba(0,0,0,.45) }
+.sidebar .field{ margin:12px 0 }
+.sidebar .row{ display:flex; align-items:center; gap:10px }
+.sidebar input[type="text"],
+.sidebar select{ width:100% }
+
+.preview-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.preview{
+  display:inline-block;
+  padding:12px;
+  background:rgba(255,255,255,.03);
+  border:1px solid #232b39;
+  border-radius:12px;
+}
+
+/* Banner frame */
+.banner{
+  position:relative;
+  width:100%; height:100%;
+  border-radius:10px;
+  overflow:hidden;
+}
+.banner .content{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:var(--gap,10px); padding:14px;
+}
+
+.align-left .content{ align-items:flex-start; text-align:left }
+.align-right .content{ align-items:flex-end; text-align:right }
+
+/* Sizes */
+.size-250x250{ width:250px; height:250px }
+.size-300x600{ width:300px; height:600px }
+.size-650xN{ width:650px; min-height:0px }
+
+/* Dynamic height behavior */
+.size-650xN .banner{ height:auto }
+.size-650xN .banner .content{ position:static; justify-content:flex-start; padding:20px }
+
+/* Presets */
+.preset-classic .banner{ background: linear-gradient(135deg, var(--accent,#2e85ff), #1b2337) }
+.preset-modern .banner{ background: radial-gradient(500px 260px at 80% 20%, rgba(255,255,255,.12), transparent), #11161f }
+.preset-contrast .banner{ background:#000; }
+
+.preview{ color: var(--text,#fff) }
+.banner{ border-radius: var(--radius,10px) }
+.t-headline{ font-size: var(--hSize,26px); font-weight: var(--hWeight,700) }
+.t-subline{ font-size: var(--sSize,16px); color: rgba(255,255,255,.9) }
+
+.t-headline, .t-subline{ margin:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; hyphens:auto }
+
+.align-left .content{ align-items:flex-start; text-align:left }
+.align-center .content{ align-items:center; text-align:center }
+.align-right .content{ align-items:flex-end; text-align:right }
+
+@media (max-width:900px){ .editor-layout{ grid-template-columns:1fr } }
+@media (max-width:680px){ .auth-grid{ grid-template-columns:1fr } }
